@@ -83,7 +83,7 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
                 std::cin >> guess;
             }
             feedbackUI += guess + " - " + wordFeedback(guess, ans) + "\n";
-            std::cout << "\n\n\n\n\n\n\n" + feedbackUI;
+            std::cout << "\n\n\n\n\n\n\n\n\n" + feedbackUI;
         }
     }
 }
@@ -117,6 +117,9 @@ int main() {
     std::vector<std::string> starterFBs;
     std::vector<std::string> guesses;
     std::vector<std::string> newlist;
+    std::unordered_map<std::string, std::vector<std::string>> wordsLeft;
+
+
     if(mode.length() > 0)
     {
         starters.resize(mode[0]-48);
@@ -152,23 +155,39 @@ int main() {
         for(std::string s : answerlist)
         {
             bool validAns = true;
+            std::string totalFB = "";
             for(int i = 0; i < starters.size(); i++)
             {
-
-                if(wordFeedback(starters[i], s) != starterFBs[i])
+                std::string fb = wordFeedback(starters[i], s);
+                if(fb != starterFBs[i])
                 {
                     validAns = false;
                     break;
                 }
             }
-
-
-            if(validAns) 
+            if(validAns)
             {
-                newlist.push_back(s);
+                if(mode.length() > 4) 
+                {
+                    for(const std::string s2 : guesses) totalFB += wordFeedback(s2, s);
+                    wordsLeft[totalFB].push_back(s);
+                }
+                else newlist.push_back(s);
             }
         }
-       
+        if(mode.length() > 4)
+        {
+            for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
+            {
+                if(it->second.size() <= mode[4]-48)
+                {
+                    for(std::string s : it->second)
+                    {
+                        newlist.push_back(s);
+                    }
+                }
+            }
+        }
     }
     if(newlist.size() == 0) return 0;
     wordleSim(newlist, guesses);
