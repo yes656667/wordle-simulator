@@ -59,8 +59,8 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
     std::uniform_int_distribution<std::mt19937::result_type> randint(0,answerlist.size()-1);
     while(true)
     {   
-        if(answerlist.size() > 2) ans = answerlist[randint(rng)];
-        while((ans == lastans || ans == lastans2) && answerlist.size() > 2)
+        ans = answerlist[randint(rng)];
+        while((ans == lastans || ans == lastans2) && answerlist.size() > 3)
         {
             ans = answerlist[randint(rng)];
         }
@@ -83,7 +83,8 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
                 std::cin >> guess;
             }
             feedbackUI += guess + " - " + wordFeedback(guess, ans) + "\n";
-            std::cout << "\n\n\n\n\n\n\n\n\n" + feedbackUI;
+            system("cls");
+            std::cout << feedbackUI;
         }
     }
 }
@@ -137,6 +138,8 @@ int main() {
 
     else if(mode.length() > 0)
     {
+        if(mode[0] > '5' || mode[0] < '0') return -1;
+        if(mode.length() > 1 && mode[1] != '.') return -1;
         for(int i = 0; i < mode[0]-48; i++) std::cin >> starters[i] >> starterFBs[i];
 
         if(mode.length() > 2)
@@ -175,18 +178,15 @@ int main() {
                 else newlist.push_back(s);
             }
         }
-        if(mode.length() > 4)
+        if(mode.length() > 5)
         {
             for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
             {
                 bool wordCountMatches = false;
-                if(mode.length() > 5)
-                {
-                    if(mode[4] == '=') wordCountMatches = it->second.size() == mode[5]-48;
-                    else if(mode[4] == '>') wordCountMatches = it->second.size() < mode[5]-48;
-                    else if(mode[4] == '<') wordCountMatches = it->second.size() > mode[5]-48;
-                }
-                else wordCountMatches = it->second.size() <= mode[4]-48;
+                int wordsLeftGiven = std::stoi(mode.substr(5));
+                if(mode[4] == '=') wordCountMatches = it->second.size() == wordsLeftGiven;
+                else if(mode[4] == '>') wordCountMatches = it->second.size() < mode[5]-48;
+                else if(mode[4] == '<') wordCountMatches = it->second.size() > mode[5]-48;
                 if(wordCountMatches)
                 {
                     for(std::string s : it->second)

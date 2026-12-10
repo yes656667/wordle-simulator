@@ -1,0 +1,56 @@
+Play in your terminal :3
+
+Mode format -> a.bcde
+(The dot is just a dot)
+
+The dot is there to check if the mode is valid; the other checks in place are that the first char is from 0-5. If there are no possible words after filtering, or a major mode formatting error, then the program will end.
+
+To simulate regular Wordy, "Mode: 0" is sufficient.
+
+a - # of guesses to filter answers for
+For example:
+Mode: 2
+The input after should be of the format:
+
+crane \_\_a\_E
+lambs \_A\_\_\_
+
+Then the answer list will filter for words that will give "\_\_a\_E" for crane and "\_A\_\_\_" for lambs, which are WAIVE, GAFFE, GAUZE, VAGUE, GAUGE, HAUTE, and PAYEE. To sate curiosity, BUGGY is an optimal guess here.
+
+
+b - # of guesses to perform automatically (For tree practice should be a+1)
+c - # of automatic guesses taken from filter list (For tree practice should be b-1, which is a)
+For example: 
+
+Mode 2.3
+crane \_\_\_\_\_
+sloth \_\_\_\_\_
+crane sloth pudgy
+
+...will filter for words that share no letters with crane or sloth, then on each wordy start, automatically guesses crane sloth pudgy for you.
+
+Mode 2.32
+crane \_\_\_\_
+sloth \_\_\_\_\_
+pudgy
+
+...will do the same thing, but since c = 2, the first two automatic guesses were taken from the word filtering (crane, sloth).
+
+d - one of <, >, or =
+e - # of words left after all automatic guesses have been executed
+For example:
+
+Mode: 1.21=1
+crane \_\_\_\_\_
+sloth
+
+...will filter for words that are the only word left after guessing crane and sloth. Some words like this include:
+sloth s\_oT\_ -> GUSTO
+sloth S\_\_\_h -> SUSHI
+sloth s\_O\_\_ -> KIOSK
+
+If d is < or > then it is quite self-explanatory what happens.
+
+
+Extra thing(s) to note:
+If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance.
