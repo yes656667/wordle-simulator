@@ -5,7 +5,7 @@ Mode format -> a.bcde
 
 The dot is there to check if the mode is valid; the other checks in place are that the first char is from 0-5. If there are no possible words after filtering, or a major mode formatting error, then the program will end.
 
-To simulate regular Wordy, "Mode: 0" is sufficient.
+To simulate regular Wordle, "Mode: 0" is sufficient.
 
 a - # of guesses to filter answers for
 For example:
@@ -37,7 +37,7 @@ pudgy
 ...will do the same thing, but since c = 2, the first two automatic guesses were taken from the word filtering (crane, sloth).
 
 d - one of <, >, or =
-e - # of words left after all automatic guesses have been executed
+e - # of words left after all automatic guesses have been executed, **can be 2-digit**
 For example:
 
 Mode: 1.21=1
@@ -53,4 +53,7 @@ If d is < or > then it is quite self-explanatory what happens.
 
 
 Extra thing(s) to note:
-If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance.
+If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance. There is currently no configuration for this.
+Guessing exit will exit the program.
+Failing will not do anything different than guessing correctly (yes this means you have no way to tell if you got it on guess 6); this is more of a practice tool than a game.
+If you hadn't gathered it already, \_ is gray, lowercase letters are yellow, uppercase letters are green.

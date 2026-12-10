@@ -49,8 +49,15 @@ std::string wordFeedback(std::string guess, std::string ans)
     return feedback;
 }
 
-
-
+/**
+ * Simulates Wordle. Takes in an answerlist and optional automatic guesses, then repeats the following forever (until guess == exit):
+ * Picks random word
+ * Performs automatic guesses
+ * Asks for input guess
+ * Outputs word feedback _ar_E
+ * If guess is incorrect repeats from "Asks for input guess"
+ * If guess is correct (or goes over 6 guesses) picks another random word
+ */
 void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses)
 {
     std::string lastans = "";
@@ -59,6 +66,7 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
     std::uniform_int_distribution<std::mt19937::result_type> randint(0,answerlist.size()-1);
     while(true)
     {   
+        //picks a random word that is not one of the last two
         ans = answerlist[randint(rng)];
         while((ans == lastans || ans == lastans2) && answerlist.size() > 3)
         {
@@ -67,29 +75,41 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
         lastans2 = lastans;
         lastans = ans;
         std::cout << "\nDone! Guess: \n";
-        std::string guess = "";
-        
 
+        std::string guess = "";
         std::string feedbackUI = "";
 
         for(int i = 0; guess != ans && i < 6; i++)
         {
+            //Automatic guessing
             if(guesses.size() > i && guesses[i] != "") guess = guesses[i];
             else std::cin >> guess;
+
+            //How to exit the program normally
             if(guess == "exit") return;
+
+            //Check if guess is valid
             while(guess.length() != 5 || (!wordlist[guess]))
             {
                 std::cout << "Invalid guess.\n";
                 std::cin >> guess;
             }
+
+            //add guesses to the feedback
             feedbackUI += guess + " - " + wordFeedback(guess, ans) + "\n";
+
+            //clear terminal for organization
             system("cls");
+
+            //output current total feedback
             std::cout << feedbackUI;
         }
     }
 }
 
 int main() {
+
+    //Reading files and extracting into map and vector
     std::ifstream f("wordlist.txt");
     std::string s;
     
@@ -110,16 +130,25 @@ int main() {
     }  
     af.close();
     
+    //Gets the mode from the user
     std::string mode;
-    std::cout << "Mode: ";
+    std::cout << "Mode (a.bcde): ";
     std::cin >> mode;
     
+    //The filtering guesses
     std::vector<std::string> starters;
-    std::vector<std::string> starterFBs;
-    std::vector<std::string> guesses;
-    std::vector<std::string> newlist;
-    std::unordered_map<std::string, std::vector<std::string>> wordsLeft;
 
+    //How the answers are filtered
+    std::vector<std::string> starterFBs;
+
+    //The automatic guesses
+    std::vector<std::string> guesses;
+
+    //The new answer list after filtering
+    std::vector<std::string> newlist;
+
+    //A map of a feedback string from the automatic guesses into the list of words that match that feedback
+    std::unordered_map<std::string, std::vector<std::string>> wordsLeft;
 
     if(mode.length() > 0)
     {
@@ -131,45 +160,61 @@ int main() {
         guesses.resize(mode[2]-48);
     }
 
-    if(mode == "0")
-    {
-        newlist = answerlist;
-    }
+    if(mode == "exit") return 0;
+
+    if(mode == "0") newlist = answerlist;
 
     else if(mode.length() > 0)
     {
+        //format checker
         if(mode[0] > '5' || mode[0] < '0') return -1;
         if(mode.length() > 1 && mode[1] != '.') return -1;
+
+        //getting filtering inputs
         for(int i = 0; i < mode[0]-48; i++) std::cin >> starters[i] >> starterFBs[i];
 
+        //if the mode is this long then there is b, which does automatic guesses
         if(mode.length() > 2)
         {
             for(int i = 0; i < mode[2]-48; i++)
             {
-                
+                //what c does
                 if(mode.length() > 3 && mode[3] > i+48)
                 {
                     guesses[i] = starters[i];
                     continue;
                 }
+
+                //gets the other guesses manually
                 std::cin >> guesses[i];
             }
         }
+
+        //Time to filter answers from answerlist
         for(std::string s : answerlist)
         {
+            //Flag for if the answer is valid
             bool validAns = true;
+
+            //The total feedback string (for d and e)
             std::string totalFB = "";
+
             for(int i = 0; i < starters.size(); i++)
             {
+                //checks if the feedback from each word in the filter matches this specific answer
                 std::string fb = wordFeedback(starters[i], s);
+
+                //if one of them doesn't match then kill it
                 if(fb != starterFBs[i])
                 {
                     validAns = false;
                     break;
                 }
             }
+    
             if(validAns)
             {
+                //this is one of the words that works :) if there are too many or too little then d and e will kill it later
                 if(mode.length() > 4) 
                 {
                     for(const std::string s2 : guesses) totalFB += wordFeedback(s2, s);
@@ -180,9 +225,12 @@ int main() {
         }
         if(mode.length() > 5)
         {
+            //execution chamber for too unique/too common possibilities, quite self-explanatory
             for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
             {
                 bool wordCountMatches = false;
+                
+                //e can be a two-digit
                 int wordsLeftGiven = std::stoi(mode.substr(5));
                 if(mode[4] == '=') wordCountMatches = it->second.size() == wordsLeftGiven;
                 else if(mode[4] == '>') wordCountMatches = it->second.size() < mode[5]-48;
@@ -197,6 +245,9 @@ int main() {
             }
         }
     }
+    //checker
     if(newlist.size() == 0) return 0;
+
+    //it begins
     wordleSim(newlist, guesses);
 }
