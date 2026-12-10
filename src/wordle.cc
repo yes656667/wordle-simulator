@@ -179,7 +179,15 @@ int main() {
         {
             for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
             {
-                if(it->second.size() <= mode[4]-48)
+                bool wordCountMatches = false;
+                if(mode.length() > 5)
+                {
+                    if(mode[4] == '=') wordCountMatches = it->second.size() == mode[5]-48;
+                    else if(mode[4] == '>') wordCountMatches = it->second.size() < mode[5]-48;
+                    else if(mode[4] == '<') wordCountMatches = it->second.size() > mode[5]-48;
+                }
+                else wordCountMatches = it->second.size() <= mode[4]-48;
+                if(wordCountMatches)
                 {
                     for(std::string s : it->second)
                     {
