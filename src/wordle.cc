@@ -84,17 +84,19 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
             //Automatic guessing
             if(guesses.size() > i && guesses[i] != "") guess = guesses[i];
             else std::cin >> guess;
-
-            //How to exit the program normally
-            if(guess == "exit") return;
+            
 
             //Check if guess is valid
             while(guess.length() != 5 || (!wordlist[guess]))
             {
+                //How to exit the program normally
+                if(guess == "exit") return;
+                if(guess == "skip") break;
+
                 std::cout << "Invalid guess.\n";
                 std::cin >> guess;
             }
-
+            if(guess == "skip") break;
             //add guesses to the feedback
             feedbackUI += guess + " - " + wordFeedback(guess, ans) + "\n";
 
@@ -233,8 +235,8 @@ int main() {
                 //e can be a two-digit
                 int wordsLeftGiven = std::stoi(mode.substr(5));
                 if(mode[4] == '=') wordCountMatches = it->second.size() == wordsLeftGiven;
-                else if(mode[4] == '>') wordCountMatches = it->second.size() < mode[5]-48;
-                else if(mode[4] == '<') wordCountMatches = it->second.size() > mode[5]-48;
+                else if(mode[4] == '<') wordCountMatches = it->second.size() < wordsLeftGiven;
+                else if(mode[4] == '>') wordCountMatches = it->second.size() > wordsLeftGiven;
                 if(wordCountMatches)
                 {
                     for(std::string s : it->second)
