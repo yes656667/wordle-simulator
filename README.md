@@ -1,12 +1,14 @@
 Play in your terminal :3
 
-Mode format -> a.bcde
+Mode format -> *a.bcde
 
 (The dot is just a dot)
 
-The dot is there to check if the mode is valid; the other checks in place are that the first char is from 0-5. If there are no possible words after filtering, or a major mode formatting error, then the program will end.
+The dot is there to check if the mode is valid; the other checks in place are that the first digit is from 0-5, and that if there are no possible words after filtering, or a major mode formatting error, then the program will end.
 
 To simulate regular Wordle, "Mode: 0" is sufficient.
+
+* - if 'a', enters no replace mode, which will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
 
 a - # of guesses to filter answers for
 

@@ -58,22 +58,26 @@ std::string wordFeedback(std::string guess, std::string ans)
  * If guess is incorrect repeats from "Asks for input guess"
  * If guess is correct (or goes over 6 guesses) picks another random word
  */
-void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses)
+void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, bool replace)
 {
     std::string lastans = "";
     std::string lastans2 = "";
     std::string ans = "";
     std::uniform_int_distribution<std::mt19937::result_type> randint(0,answerlist.size()-1);
-    while(true)
+    while(true && answerlist.size() > 0)
     {   
+        if(!replace) randint.param(std::uniform_int_distribution<std::mt19937::result_type>::param_type(0, answerlist.size()-1));
         //picks a random word that is not one of the last two
-        ans = answerlist[randint(rng)];
+        int ansIndex = randint(rng);
+        ans = answerlist[ansIndex];
         while((ans == lastans || ans == lastans2) && answerlist.size() > 3)
         {
-            ans = answerlist[randint(rng)];
+            ansIndex = randint(rng);
+            ans = answerlist[ansIndex];
         }
         lastans2 = lastans;
         lastans = ans;
+        if(!replace) answerlist.erase(answerlist.begin() + ansIndex);
         std::cout << "\nDone! Guess: \n";
 
         std::string guess = "";
@@ -134,9 +138,16 @@ int main() {
     
     //Gets the mode from the user
     std::string mode;
-    std::cout << "Mode (a.bcde): ";
+    std::cout << "Mode (*a.bcde): ";
     std::cin >> mode;
     
+    bool replace = true;
+    if(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
+    {
+        if(mode[0] == 'a') replace = false;
+        mode = mode.substr(1);
+    }
+
     //The filtering guesses
     std::vector<std::string> starters;
 
@@ -251,5 +262,5 @@ int main() {
     if(newlist.size() == 0) return 0;
 
     //it begins
-    wordleSim(newlist, guesses);
+    wordleSim(newlist, guesses, replace);
 }
