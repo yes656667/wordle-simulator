@@ -97,7 +97,8 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
                 if(guess == "exit") return;
                 if(guess == "skip") break;
 
-                std::cout << "Invalid guess.\n";
+                if(guess == "size") std::cout << "Words left: " << answerlist.size() << '\n';
+                else std::cout << "Invalid guess.\n";
                 std::cin >> guess;
             }
             if(guess == "skip") break;
