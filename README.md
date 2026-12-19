@@ -69,5 +69,7 @@ If d is < or > then it is quite self-explanatory what happens.
 Extra thing(s) to note:
 - If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance. There is currently no configuration for this.
 - Guessing exit will exit the program.
+- Guessing skip will skip the word.
+- Guessing word will show the possible words from the given information.
 - Failing will not do anything different than guessing correctly (yes this means you have no way to tell if you got it on guess 6); this is more of a practice tool than a game.
 - If you hadn't gathered it already, \_ is gray, lowercase letters are yellow, uppercase letters are green.

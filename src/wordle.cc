@@ -49,6 +49,18 @@ std::string wordFeedback(std::string guess, std::string ans)
     return feedback;
 }
 
+std::vector<std::string> getPossibleWords(std::vector<std::string>& answerlist, std::string totalFeedback, std::vector<std::string> guesses)
+{
+    std::vector<std::string> possibleWordList;
+    for(const std::string& ans : answerlist)
+    {
+        std::string totalAnsFB = "";
+        for(const std::string& guess : guesses) totalAnsFB += wordFeedback(guess, ans); // O(N * M) but M is max 5 so it's basically O(N) :smiler:
+        if(totalAnsFB == totalFeedback) possibleWordList.push_back(ans);
+    }
+    return possibleWordList;
+}
+
 /**
  * Simulates Wordle. Takes in an answerlist and optional automatic guesses, then repeats the following forever (until guess == exit):
  * Picks random word
@@ -82,7 +94,8 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
 
         std::string guess = "";
         std::string feedbackUI = "";
-
+        std::string totalFeedback = "";
+        std::vector<std::string> totalGuesses;
         for(int i = 0; guess != ans && i < 6; i++)
         {
             //Automatic guessing
@@ -98,12 +111,28 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
                 if(guess == "skip") break;
 
                 if(guess == "size") std::cout << "Words left: " << answerlist.size() << '\n';
+                else if(guess == "word") 
+                {
+                    std::vector<std::string> wordsLeft = getPossibleWords(answerlist, totalFeedback, totalGuesses);
+                    for(int j = 0; j < wordsLeft.size(); j++)
+                    {
+                        std::cout << wordsLeft[j] << '\t';
+                        if(j % 6 == 5) std::cout << '\n';
+                    }
+                    std::cout << '\n';
+                }
                 else std::cout << "Invalid guess.\n";
                 std::cin >> guess;
             }
             if(guess == "skip") break;
-            //add guesses to the feedback
-            feedbackUI += guess + " - " + wordFeedback(guess, ans) + "\n";
+
+
+            //add feedback to feedback data
+            std::string feedback = wordFeedback(guess, ans);
+
+            feedbackUI += guess + " - " + feedback + "\n";
+            totalGuesses.push_back(guess);
+            totalFeedback += feedback;
 
             //clear terminal for organization
             system("cls");
