@@ -8,9 +8,9 @@ The dot is there to check if the mode is valid; the other checks in place are th
 
 To simulate regular Wordle, "Mode: 0" is sufficient.
 
-* - if 'a', enters no replace mode, which will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
+# \* - if 'a', enters no replace mode, which will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
 
-a - # of guesses to filter answers for
+#**a - # of guesses to filter answers for**
 
 For example:
 
@@ -24,9 +24,9 @@ lambs \_A\_\_\_
 Then the answer list will filter for words that will give "\_\_a\_E" for crane and "\_A\_\_\_" for lambs, which are WAIVE, GAFFE, GAUZE, VAGUE, GAUGE, HAUTE, and PAYEE. To sate curiosity, BUGGY is an optimal guess here.
 
 
-b - # of guesses to perform automatically (For tree practice should be a+1)
+# **b - # of guesses to perform automatically (For tree practice should be a+1)**
 
-c - # of automatic guesses taken from filter list (For tree practice should be b-1, which is a)
+# **c - # of automatic guesses taken from filter list (For tree practice should be b-1, which is a)**
 
 For example: 
 
@@ -44,9 +44,9 @@ pudgy
 
 ...will do the same thing, but since c = 2, the first two automatic guesses were taken from the word filtering (crane, sloth).
 
-d - one of <, >, or =
+# **d - one of <, >, or =**
 
-e - # of words left after all automatic guesses have been executed, **can be 2-digit**
+# **e - # of words left after all automatic guesses have been executed, can be 2-digit**
 
 For example:
 
