@@ -8,7 +8,8 @@ The dot is there to check if the mode is valid; the other checks in place are th
 
 To simulate regular Wordle, "Mode: 0" is sufficient.
 
-# \* - if 'a', enters no replace mode, which will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
+# \* - if 'a', enters no replace mode
+No replace mode will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
 
 #**a - # of guesses to filter answers for**
 
