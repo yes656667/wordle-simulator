@@ -70,15 +70,18 @@ std::vector<std::string> getPossibleWords(std::vector<std::string>& answerlist, 
  * If guess is incorrect repeats from "Asks for input guess"
  * If guess is correct (or goes over 6 guesses) picks another random word
  */
-void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, bool replace)
+void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, int replace)
 {
+     std::vector<std::string> answerCopy;
+    if(replace == 2) answerCopy = answerlist;
     std::string lastans = "";
     std::string lastans2 = "";
     std::string ans = "";
     std::uniform_int_distribution<std::mt19937::result_type> randint(0,answerlist.size()-1);
     while(true && answerlist.size() > 0)
     {   
-        if(!replace) randint.param(std::uniform_int_distribution<std::mt19937::result_type>::param_type(0, answerlist.size()-1));
+        if(replace == 1 || replace == 2) randint.param(std::uniform_int_distribution<std::mt19937::result_type>::param_type(0, answerlist.size()-1));
+
         //picks a random word that is not one of the last two
         int ansIndex = randint(rng);
         ans = answerlist[ansIndex];
@@ -142,7 +145,8 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
         }
 
         //no replace mode
-        if(!replace) answerlist.erase(answerlist.begin() + ansIndex);
+        if(replace == 1 || replace == 2) answerlist.erase(answerlist.begin() + ansIndex);
+        if(replace == 2 && answerlist.size() == 0) answerlist = answerCopy;
     }
 }
 
@@ -176,17 +180,21 @@ int main() {
     std::cout << "Mode (*a.bcde): ";
     std::cin >> mode;
     
-    bool replace = true;
+    int replace = 0;
     while(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
     {
         if(mode[0] == 'a')
         {
-            replace = false;
+            replace = 1;
             
         }
         if(mode[0] == 'b')
         {
             answerlist = answerlistsideB;
+        }
+        if(mode[0] == 'c')
+        {
+            replace = 2;
         }
         if(mode[1] != '.') mode = mode.substr(1);
     }
