@@ -89,7 +89,7 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
         }
         lastans2 = lastans;
         lastans = ans;
-        if(!replace) answerlist.erase(answerlist.begin() + ansIndex);
+        
         std::cout << "\nDone! Guess: \n";
 
         std::string guess = "";
@@ -140,18 +140,23 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
             //output current total feedback
             std::cout << feedbackUI;
         }
+
+        //no replace mode
+        if(!replace) answerlist.erase(answerlist.begin() + ansIndex);
     }
 }
 
 int main() {
 
     //Reading files and extracting into map and vector
+    std::vector<std::string> answerlistsideB;
     std::ifstream f("wordlist.txt");
     std::string s;
     
     while(std::getline(f, s))
     {
         wordlist[s] = true;
+        answerlistsideB.push_back(s);
     }
 
     f.close();
@@ -172,10 +177,18 @@ int main() {
     std::cin >> mode;
     
     bool replace = true;
-    if(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
+    while(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
     {
-        if(mode[0] == 'a') replace = false;
-        mode = mode.substr(1);
+        if(mode[0] == 'a')
+        {
+            replace = false;
+            
+        }
+        if(mode[0] == 'b')
+        {
+            answerlist = answerlistsideB;
+        }
+        if(mode[1] != '.') mode = mode.substr(1);
     }
 
     //The filtering guesses
