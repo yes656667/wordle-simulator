@@ -24,11 +24,11 @@ For example:
 Mode: 2
 
 The input after should be of the format:
-
-crane \_\_a\_E
-lambs \_A\_\_\_
-
-Then the answer list will filter for words that will give "\_\_a\_E" for crane and "\_A\_\_\_" for lambs, which are WAIVE, GAFFE, GAUZE, VAGUE, GAUGE, HAUTE, and PAYEE. To sate curiosity, BUGGY is an optimal guess here.
+```
+crane __a_E
+lambs _A___
+```
+Then the answer list will filter for words that will give `__a_E` for crane and `_A___` for lambs, which are WAIVE, GAFFE, GAUZE, VAGUE, GAUGE, HAUTE, and PAYEE. To sate curiosity, BUGGY is an optimal guess here.
 
 
 # **b - # of guesses to perform automatically (For tree practice should be a+1)**
@@ -36,19 +36,19 @@ Then the answer list will filter for words that will give "\_\_a\_E" for crane a
 # **c - # of automatic guesses taken from filter list (For tree practice should be b-1, which is a)**
 
 For example: 
-
+```
 Mode: 2.3
-crane \_\_\_\_\_
-sloth \_\_\_\_\_
+crane _____
+sloth _____
 crane sloth pudgy
-
+```
 ...will filter for words that share no letters with crane or sloth, then on each wordy start, automatically guesses crane sloth pudgy for you.
-
+```
 Mode: 2.32
-crane \_\_\_\_
-sloth \_\_\_\_\_
+crane _____
+sloth _____
 pudgy
-
+```
 ...will do the same thing, but since c = 2, the first two automatic guesses were taken from the word filtering (crane, sloth).
 
 # **d - one of <, >, or =**
@@ -56,27 +56,27 @@ pudgy
 # **e - # of words left after all automatic guesses have been executed, can be 2-digit**
 
 For example:
-
+```
 Mode: 1.21=1
-crane \_\_\_\_\_
+crane _____
 sloth
-
+```
 ...will filter for words that are the only word left after guessing crane and sloth. Some words like this include:
-
-sloth s\_oT\_ -> GUSTO
-
-sloth S\_\_\_h -> SUSHI
-
-sloth s\_O\_\_ -> KIOSK
-
+```
+sloth s_oT_ -> GUSTO
+sloth S___h -> SUSHI
+sloth s_O__ -> KIOSK
+...
+```
 If d is < or > then it is quite self-explanatory what happens.
 
 
 Extra thing(s) to note:
 - If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance. There is currently no configuration for this.
-- Guessing exit will exit the program.
-- Guessing skip will skip the word.
-- Guessing word will show the possible words from the given information.
-- Guessing size will show the number of words in the wordlist, or remaining words in no-replace mode including the current word. (as of v1.3.1)
+- Guessing `exit` or `quit` will exit the program.
+- Guessing `back` will go back to mode selection.
+- Guessing `skip` will skip the word.
+- Guessing `word` will show the possible words from the given information.
+- Guessing `size` will show the number of words in the wordlist, or remaining words in no-replace mode including the current word. (as of v1.3.1)
 - Failing will not do anything different than guessing correctly (yes this means you have no way to tell if you got it on guess 6); this is more of a practice tool than a game.
 - If you hadn't gathered it already, \_ is gray, lowercase letters are yellow, uppercase letters are green.
