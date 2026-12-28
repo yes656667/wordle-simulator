@@ -72,7 +72,7 @@ std::vector<std::string> getPossibleWords(std::vector<std::string>& answerlist, 
  * If guess is incorrect repeats from "Asks for input guess"
  * If guess is correct (or goes over 6 guesses) picks another random word
  */
-void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, int replace)
+void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, int replace, std::string mode)
 {
      std::vector<std::string> answerCopy;
     if(replace == 2) answerCopy = answerlist;
@@ -148,6 +148,7 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
             system("cls");
 
             //output current total feedback
+            std::cout << "Mode: " << mode << '\n';
             std::cout << feedbackUI;
         }
 
@@ -189,7 +190,8 @@ int main() {
     {
         std::cout << "Mode (*a.bcde): ";
         std::cin >> mode;
-        
+        std::string totalMode = mode;
+
         int replace = 0;
         while(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
         {
@@ -323,7 +325,10 @@ int main() {
         if(newlist.size() == 0) return 0;
 
         //it begins
-        wordleSim(newlist, guesses, replace);
+        
+        for(int i = 0; i < starters.size(); i++) totalMode += ' ' + starters[i] + ' ' + starterFBs[i];
+        for(int i = 0; i < guesses.size(); i++) totalMode += ' ' + guesses[i];
+        wordleSim(newlist, guesses, replace, totalMode);
         system("cls");
     }
 }
