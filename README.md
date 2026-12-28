@@ -1,20 +1,23 @@
-Play in your terminal :3
+Play in your terminal :smiler:
 
 Mode format -> *a.bcde
-
-(The dot is just a dot)
 
 The dot is there to check if the mode is valid; the other checks in place are that the first digit is from 0-5, and that if there are no possible words after filtering, or a major mode formatting error, then the program will end.
 
 To simulate regular Wordle, "Mode: 0" is sufficient.
 
-# \* - if 'a', enters "no replace" mode
+# \* - Mode Toggles
+
+**\* - if 'a', enters "no replace" mode**
+
 No replace mode will not repeat answers and end the program when there are no more. Perfect for testing memory! Otherwise, leave a _ in that position (or don't, future formats may require it though)
 
-# \* - if 'b', enters "side B" mode
+**\* - if 'b', enters "side B" mode**
+
 Side B mode will take the answer list of the possible guesses list, instead of the possible answers list. Using this correctly could give you information about possible words with certain letter combinations.
 
-# \* - if 'c', enters "full replace" mode
+**\* - if 'c', enters "full replace" mode**
+
 Full replace mode acts like no replace mode, but when the answer list is empty, it replaces all words at once. This is good for avoiding dry streaks for certain words that will occur in normal mode.
 
 # **a - # of guesses to filter answers for**
