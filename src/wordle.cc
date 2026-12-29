@@ -14,6 +14,12 @@ std::mt19937 rng(dev());
 int replace = 0; //b
 bool showMode = true; //d
 
+void restoreDefaults()
+{
+    replace = 0;
+    showMode = true;
+}
+
 void debug()
 {
     std::cout << "hi\n";
@@ -256,6 +262,7 @@ int main() {
 
     while(endProgram == false)
     {
+        restoreDefaults();
         std::cout << "Mode (*a.bcde): ";
         std::cin >> mode;
         std::string totalMode = mode;
@@ -347,7 +354,7 @@ int main() {
         }
 
         //it begins
-        totalMode += "\nFilters:";
+        if(starters.size() > 0) totalMode += "\nFilters:";
         for(int i = 0; i < starters.size(); i++) totalMode += ' ' + starters[i] + ' ' + starterFBs[i];
         wordleSim(newlist, guesses, totalMode);
         system("cls");
