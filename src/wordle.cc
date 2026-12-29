@@ -322,7 +322,14 @@ int main() {
             }
         }
         //checker
-        if(newlist.size() == 0) return 0;
+        if(newlist.size() == 0) 
+        {
+            std::cout << "No possible words. [ENTER] to continue.\n";
+            std::string garb;
+            std::getline(std::cin, garb);
+            system("cls");
+            continue;
+        }
 
         //it begins
         
