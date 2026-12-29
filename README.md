@@ -20,6 +20,10 @@ Side B mode will take the answer list of the possible guesses list, instead of t
 
 Full replace mode acts like no replace mode, but when the answer list is empty, it replaces all words at once. This is good for avoiding dry streaks for certain words that will occur in normal mode.
 
+**\* - if 'd', enters "clean" mode**
+
+Won't show the mode at the top of the terminal. Good if you're used to how it was before.
+
 # **a - # of guesses to filter answers for**
 
 For example:

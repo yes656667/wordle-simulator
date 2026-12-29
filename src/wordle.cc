@@ -11,6 +11,9 @@ std::unordered_map<std::string, bool> wordlist;
 std::random_device dev;
 std::mt19937 rng(dev());
 
+int replace = 0; //b
+bool showMode = true; //d
+
 void debug()
 {
     std::cout << "hi\n";
@@ -72,9 +75,9 @@ std::vector<std::string> getPossibleWords(std::vector<std::string>& answerlist, 
  * If guess is incorrect repeats from "Asks for input guess"
  * If guess is correct (or goes over 6 guesses) picks another random word
  */
-void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, int replace, std::string mode)
+void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> guesses, std::string mode)
 {
-     std::vector<std::string> answerCopy;
+    std::vector<std::string> answerCopy;
     if(replace == 2) answerCopy = answerlist;
     std::string lastans = "";
     std::string lastans2 = "";
@@ -148,7 +151,7 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
             system("cls");
 
             //output current total feedback
-            std::cout << "Mode: " << mode << '\n';
+            if(showMode) std::cout << "Mode: " << mode << '\n';
             std::cout << feedbackUI;
         }
 
@@ -158,11 +161,76 @@ void wordleSim(std::vector<std::string>& answerlist, std::vector<std::string> gu
     }
 }
 
+std::vector<std::string> modeFilter(std::vector<std::string>& answerlist, std::vector<std::string> starters, std::vector<std::string> starterFBs, std::vector<std::string> guesses, std::string mode)
+{
+    //A map of a feedback string from the automatic guesses into the list of words that match that feedback
+    std::unordered_map<std::string, std::vector<std::string>> wordsLeft;
+
+    //The new answer list after filtering
+    std::vector<std::string> newlist;
+
+    //Time to filter answers from answerlist
+    for(std::string s : answerlist)
+    {
+        //Flag for if the answer is valid
+        bool validAns = true;
+
+        //The total feedback string (for d and e)
+        std::string totalFB = "";
+
+        for(int i = 0; i < starters.size(); i++)
+        {
+            //checks if the feedback from each word in the filter matches this specific answer
+            std::string fb = wordFeedback(starters[i], s);
+
+            //if one of them doesn't match then kill it
+            if(fb != starterFBs[i])
+            {
+                validAns = false;
+                break;
+            }
+        }
+
+        if(validAns)
+        {
+            //this is one of the words that works :) if there are too many or too little then d and e will kill it later
+            if(mode.length() > 4) 
+            {
+                for(const std::string s2 : guesses) totalFB += wordFeedback(s2, s);
+                wordsLeft[totalFB].push_back(s);
+            }
+            else newlist.push_back(s);
+        }
+    }
+    if(mode.length() > 5)
+    {
+        //execution chamber for too unique/too common possibilities, quite self-explanatory
+        for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
+        {
+            bool wordCountMatches = false;
+            
+            //e can be a two-digit
+            int wordsLeftGiven = std::stoi(mode.substr(5));
+            if(mode[4] == '=') wordCountMatches = it->second.size() == wordsLeftGiven;
+            else if(mode[4] == '<') wordCountMatches = it->second.size() < wordsLeftGiven;
+            else if(mode[4] == '>') wordCountMatches = it->second.size() > wordsLeftGiven;
+            if(wordCountMatches)
+            {
+                for(std::string s : it->second)
+                {
+                    newlist.push_back(s);
+                }
+            }
+        }
+    }
+    return newlist;
+}
+
 int main() {
 
     //Reading files and extracting into map and vector
     std::vector<std::string> answerlistsideB;
-    std::ifstream f("wordlist.txt");
+    std::ifstream f("../data/wordlist.txt");
     std::string s;
     
     while(std::getline(f, s))
@@ -173,7 +241,7 @@ int main() {
 
     f.close();
 
-    std::ifstream af("answerlist.txt");
+    std::ifstream af("../data/answerlist.txt");
     std::vector<std::string> answerlist;
     answerlist.reserve(2315);
     std::string s2;
@@ -191,14 +259,12 @@ int main() {
         std::cout << "Mode (*a.bcde): ";
         std::cin >> mode;
         std::string totalMode = mode;
-
-        int replace = 0;
+        std::vector<std::string>* answerlistPtr = &answerlist;
         while(mode.length() == 2 || (mode.length() > 2 && mode[1] != '.')) 
         {
             if(mode[0] == 'a')
             {
                 replace = 1;
-                
             }
             if(mode[0] == 'b')
             {
@@ -208,9 +274,12 @@ int main() {
             {
                 replace = 2;
             }
+            if(mode[0] == 'd')
+            {
+                showMode = false;
+            }
             if(mode[1] != '.') mode = mode.substr(1);
         }
-
         //The filtering guesses
         std::vector<std::string> starters;
 
@@ -222,9 +291,6 @@ int main() {
 
         //The new answer list after filtering
         std::vector<std::string> newlist;
-
-        //A map of a feedback string from the automatic guesses into the list of words that match that feedback
-        std::unordered_map<std::string, std::vector<std::string>> wordsLeft;
 
         if(mode.length() > 0)
         {
@@ -266,60 +332,8 @@ int main() {
                 }
             }
 
-            //Time to filter answers from answerlist
-            for(std::string s : answerlist)
-            {
-                //Flag for if the answer is valid
-                bool validAns = true;
-
-                //The total feedback string (for d and e)
-                std::string totalFB = "";
-
-                for(int i = 0; i < starters.size(); i++)
-                {
-                    //checks if the feedback from each word in the filter matches this specific answer
-                    std::string fb = wordFeedback(starters[i], s);
-
-                    //if one of them doesn't match then kill it
-                    if(fb != starterFBs[i])
-                    {
-                        validAns = false;
-                        break;
-                    }
-                }
-        
-                if(validAns)
-                {
-                    //this is one of the words that works :) if there are too many or too little then d and e will kill it later
-                    if(mode.length() > 4) 
-                    {
-                        for(const std::string s2 : guesses) totalFB += wordFeedback(s2, s);
-                        wordsLeft[totalFB].push_back(s);
-                    }
-                    else newlist.push_back(s);
-                }
-            }
-            if(mode.length() > 5)
-            {
-                //execution chamber for too unique/too common possibilities, quite self-explanatory
-                for(std::unordered_map<std::string, std::vector<std::string>>::iterator it = wordsLeft.begin(); it != wordsLeft.end(); it++)
-                {
-                    bool wordCountMatches = false;
-                    
-                    //e can be a two-digit
-                    int wordsLeftGiven = std::stoi(mode.substr(5));
-                    if(mode[4] == '=') wordCountMatches = it->second.size() == wordsLeftGiven;
-                    else if(mode[4] == '<') wordCountMatches = it->second.size() < wordsLeftGiven;
-                    else if(mode[4] == '>') wordCountMatches = it->second.size() > wordsLeftGiven;
-                    if(wordCountMatches)
-                    {
-                        for(std::string s : it->second)
-                        {
-                            newlist.push_back(s);
-                        }
-                    }
-                }
-            }
+            newlist = modeFilter(*answerlistPtr, starters, starterFBs, guesses, mode);
+            
         }
         //checker
         if(newlist.size() == 0) 
@@ -333,10 +347,9 @@ int main() {
         }
 
         //it begins
-        
+        totalMode += "\nFilters:";
         for(int i = 0; i < starters.size(); i++) totalMode += ' ' + starters[i] + ' ' + starterFBs[i];
-        for(int i = 0; i < guesses.size(); i++) totalMode += ' ' + guesses[i];
-        wordleSim(newlist, guesses, replace, totalMode);
+        wordleSim(newlist, guesses, totalMode);
         system("cls");
     }
 }
