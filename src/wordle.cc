@@ -327,6 +327,7 @@ int main() {
             std::cout << "No possible words. [ENTER] to continue.\n";
             std::string garb;
             std::getline(std::cin, garb);
+            std::getline(std::cin, garb);
             system("cls");
             continue;
         }
