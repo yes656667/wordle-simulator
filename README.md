@@ -79,11 +79,14 @@ If d is < or > then it is quite self-explanatory what happens.
 
 
 Extra thing(s) to note:
-- If there are three or more words in the possible answer list, then the word can never be any of the last two, for variance. There is currently no configuration for this.
+- If there are four or more words in the possible answer list, then the word can never be any of the last two, for variance. There is currently no configuration for this.
 - Guessing `exit` or `quit` will exit the program.
 - Guessing `back` will go back to mode selection.
 - Guessing `skip` will skip the word.
 - Guessing `word` will show the possible words from the given information.
 - Guessing `size` will show the number of words in the wordlist, or remaining words in no-replace mode including the current word. (as of v1.3.1)
+
+- 
+
 - Failing will not do anything different than guessing correctly (yes this means you have no way to tell if you got it on guess 6); this is more of a practice tool than a game.
 - If you hadn't gathered it already, \_ is gray, lowercase letters are yellow, uppercase letters are green.
