@@ -86,7 +86,7 @@ Extra thing(s) to note:
 - Guessing `word` will show the possible words from the given information.
 - Guessing `size` will show the number of words in the wordlist, or remaining words in no-replace mode including the current word. (as of v1.3.1)
 
-- 
+- Filtering with extra letters works. For example, `1 _____y _____y` will filter for all words that have a y.
 
 - Failing will not do anything different than guessing correctly (yes this means you have no way to tell if you got it on guess 6); this is more of a practice tool than a game.
 - If you hadn't gathered it already, \_ is gray, lowercase letters are yellow, uppercase letters are green.
