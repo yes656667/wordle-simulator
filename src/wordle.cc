@@ -36,6 +36,8 @@ void debug(std::string n)
 std::string wordFeedback(std::string guess, std::string ans)
 {
     std::string feedback = "_____";
+
+    //greens
     for(int i = 0; i < 5; i++)
     {
         if(guess[i] == ans[i])
@@ -45,8 +47,25 @@ std::string wordFeedback(std::string guess, std::string ans)
             guess[i] = '-';
         }
     }
+
+    //yellows (after greens are exhausted)
     for(int i = 0; i < 5; i++) //yeah I'd use a map to make it not O(N^2) but no one's doing a 4000 letter wordle anyways
     {
+        for(int j = 0; j < 5; j++)
+        {
+            if(guess[i] == ans[j])
+            {
+                feedback[i] = guess[i];
+                ans[j] = '_';
+                break;
+            }
+        }
+    }
+
+    //revolutionary letter detection
+    for(int i = 5; i < guess.length(); i++) 
+    {
+        feedback += '_';
         for(int j = 0; j < 5; j++)
         {
             if(guess[i] == ans[j])
