@@ -7,13 +7,13 @@
 
 bool endProgram = false;
 
+
 std::unordered_map<std::string, bool> wordlist;
 std::random_device dev;
 std::mt19937 rng(dev());
 
 int replace = 0; //b
 bool showMode = true; //d
-
 void restoreDefaults()
 {
     replace = 0;
@@ -294,7 +294,7 @@ int main() {
             }
             if(mode[0] == 'b')
             {
-                answerlist = answerlistsideB;
+                answerlistPtr = &answerlistsideB;
             }
             if(mode[0] == 'c')
             {
@@ -335,9 +335,16 @@ int main() {
         else if(mode.length() > 0)
         {
             //format checker
-            if(mode[0] > '5' || mode[0] < '0') return -1;
-            if(mode.length() > 1 && mode[1] != '.') return -1;
-
+            if(mode[2] > '5' || mode[2] < '0')
+            {
+                std::cout << "Invalid Mode. [ENTER] to continue.\n";
+                return -1;
+            }
+            if(mode.length() > 1 && mode[1] != '.')
+            {
+                std::cout << "Invalid Mode. [ENTER] to continue.\n";
+                return -1;
+            }
             //getting filtering inputs
             for(int i = 0; i < mode[0]-48; i++) std::cin >> starters[i] >> starterFBs[i];
 
